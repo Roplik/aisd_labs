@@ -41,6 +41,9 @@ class Polyline {
       point.print();
     }
   }
+
+  Point<T>& operator[](int index) { return points.at(index); }
+  const Point<T>& operator[](int index) const { return points.at(index); }
 };
 
 #endif
