@@ -3,6 +3,7 @@
 
 #include <cstdlib>
 #include <iostream>
+#include <stdexcept>
 
 template <typename T>
 class LinkedList {
@@ -16,6 +17,7 @@ class LinkedList {
 
   Node* head;
 
+ public:
   int size() const {
     if (!head) {
       return 0;
@@ -29,7 +31,6 @@ class LinkedList {
     return count;
   }
 
- public:
   LinkedList() : head(nullptr) {}
 
   LinkedList(const LinkedList& other) : head(nullptr) {
@@ -202,6 +203,9 @@ class LinkedList {
   }
 
   T& operator[](int index) {
+    if (!head) {
+      throw std::out_of_range("Index access on empty list");
+    }
     int n = size();
     int idx = index % n;
     if (idx < 0) {
@@ -215,6 +219,9 @@ class LinkedList {
   }
 
   const T& operator[](int index) const {
+    if (!head) {
+      throw std::out_of_range("Index access on empty list");
+    }
     int n = size();
     int idx = index % n;
     if (idx < 0) {
