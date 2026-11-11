@@ -180,24 +180,15 @@ class LinkedList {
     if (!head) {
       return;
     }
+
     while (head && head->value == value) {
-      if (head->next == head) {
-        delete head;
-        head = nullptr;
-        return;
-      }
-      Node* tail = head;
-      while (tail->next != head) {
-        tail = tail->next;
-      }
-      Node* old = head;
-      head = head->next;
-      tail->next = head;
-      delete old;
+      pop_head();
     }
+
     if (!head) {
       return;
     }
+
     Node* curr = head;
     while (curr->next != head) {
       if (curr->next->value == value) {
