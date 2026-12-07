@@ -73,9 +73,9 @@ void run_benchmark(const std::string& sort_name, SortFunc sort_fn,
 }
 
 int main() {
-  const std::vector<std::size_t> sizes = {1000, 2000,  3000,  4000,
-                                          5000, 6000,  7000,  8000,
-                                          9000, 10000, 25000, 50000};
+  const std::vector<std::size_t> sizes = {1000, 2000, 3000, 4000,
+                                          5000, 6000, 7000, 8000};
+  // 9000, 10000, 25000, 50000};
 
   std::ofstream csv_file("results.csv");
   if (!csv_file.is_open()) {
